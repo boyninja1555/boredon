@@ -99,7 +99,7 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 
 ==> [ARITHMETIC]
 
-	The righthand of a left-pipe (or the lefthand of a right-pipe) is indeed an expression! You can add the values of two ports, subtract, multiply, the usual.
+	The righthand of a left-pipe (or the lefthand of a right-pipe) is indeed an expression! You can add the values of two ports, subtract, multiply, divide, etc.
 	While only 8-bit (due to each port holding a single byte at a time), I'm sure some unemployees will figure out the carry logic and get us some 16-bit. Or... 32-bit? 64-bit? Crazy stuff!
 
 
@@ -113,3 +113,60 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 	x <- 4
 	y <- 5
 	index <- y * width + x
+
+==> [BOOLEANS]
+
+	There is no dedicated boolean "type". You got your 0 (false) and your 1 (true), that's all you need!
+	On top of arithmetic operators (see above) there's also comparisons to help calculate booleans:
+
+	'>' evaluates to 1 if lefthand (expression) is greater than righthand (expression), otherwise 0
+	'<' evaluates to 1 if lefthand (expression) is less than righthand (expression), otherwise 0
+	'=' evaluates to 1 if lefthand (expression) is equal to righthand (expression), otherwise 0
+	'&' evaluates to 1 if both lefthand (expression) and righthand (expression) evaluate to 1, otherwise 0
+	'|' evaluates to 1 if either lefthand (expression) or righthand (expression) evaluates to 1, otherwise 0
+
+	Example?
+
+
+	is_farting <- sound_detected & no_smell = 0
+	is_illegal <- (is_farting & fart_power > 500) | fart_power > 1000
+
+
+	And there you have it! These "booleans" may come in handy for the next section...
+
+==> [BRANCHING]
+
+	Booleans are amazing! Now that you can differentiate between a statement being true or false, it's possible to have a split in execution based off a boolean/condition.
+	This language does things scarily standard...
+
+
+	if 1 (
+		# code here!
+	)
+
+
+	See that 1? It's an expression! You can put in a port, do arithmetic, comparisons, the usual.
+
+
+	if is_farting (
+		stdout <- "Ew!"
+
+		if is_illegal (
+			"Buddy..." -> stdout
+		)
+	)
+
+
+	Also there's no else branches. Here's a good replacement:
+
+
+	if is_farting (
+		stdout <- "Ew!"
+	)
+
+	if is_farting = 0 (  # basically a NOT comparison...?
+		stdout <- "Much better!"
+	)
+
+
+	And there you have it! The ability to make something mildly useful.
