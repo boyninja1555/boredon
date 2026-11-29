@@ -180,3 +180,26 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 
 
 	And there you have it! The ability to make something mildly useful.
+	But if THAT somehow isn't enough for you? You're not wrong! There's currently no way to REPEAT code based off a condition, only branch off.
+	Well here's your answer!
+
+
+	while 1 (
+		if is_farting (
+			stdout <- "Ew!"
+		)
+	)
+
+
+	For as long as you let the program run, it'll print "Ew!" if 'is_farting' is true (aka non-zero).
+	Similar to if branches, the 1 can be an expression!
+
+
+	while fart_power < 200 (
+		stdout <- "Get better!"
+	)
+
+	stdout <- "You FINALLY did it!!"
+
+
+	As far as I can tell, this is enough to make something! Enjoy.
