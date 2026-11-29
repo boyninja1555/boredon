@@ -99,13 +99,27 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 
 ==> [DEFAULT_PORTS]
 
-	stdout . OUTPUT . forwards each piped byte to the operating system's stdout (usually a console/terminal)
+	stdout      . OUTPUT . forwards each piped byte to the operating system's stdout (usually a console/terminal)
 
-	stderr . OUTPUT . forwards each piped byte to the operating system's stderr (usually a console/terminal, sometimes specifically for errors)
+	stderr      . OUTPUT . forwards each piped byte to the operating system's stderr (usually a console/terminal, sometimes specifically for errors)
 
-	stdin  . INPUT  . blocks further program execution until a character is typed into stdin (usually a console/terminal)
+	stdin       . INPUT  . blocks further program execution until a character is typed into stdin (usually a console/terminal)
 
-	exit   . OUTPUT . exits the program after a status code is piped in (aka an exit code)
+	exit        . OUTPUT . exits the program after a status code is piped in (aka an exit code)
+
+==> [OPTIONAL_DEFAULT_PORTS]
+
+	tcp-listen  . OUTPUT . listens locally at the string address piped in (follows the 'IP:PORT' syntax, aka bind address, e.g. '0.0.0.0:80') (doesn't listen until the null terminator is piped in) (returns a boolean defining whether the listen succeeded)
+
+	tcp-close   . OUTPUT . immediately closes the TCP server when a byte is piped in
+
+	tcp-accept  . INPUT  . blocks further program execution until a TCP client connects (automatically configures further operations on the incoming/outcoming streams)
+
+	tcp-cutoff  . OUTPUT . cuts off the current TCP client when a byte is piped in
+
+	tcp-send    . OUTPUT . sends data to the current TCP client
+
+	tcp-receive . INPUT  . receieves a single byte of data from the current TCP client
 
 ==> [ARITHMETIC]
 
