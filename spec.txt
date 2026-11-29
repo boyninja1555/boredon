@@ -203,3 +203,24 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 
 
 	As far as I can tell, this is enough to make something! Enjoy.
+
+==> [FUNCTIONS]
+
+	Don't need any!
+
+	As crazy as it might sound, "invocation handler" sounds PRETTY similar to "function" in terms of definition.
+	Don't believe me? What does a function do.
+
+	HANDLE. INVOCATIONS!
+
+	Here's a "function" (really a port's invocation handler) which prints a single-digit number to stdout in ASCII form:
+
+
+	OutNum (
+		stdout <- OutNum + '0'
+	)
+
+	OutNum <- 7
+
+
+	No return values (matter of fact you can't even return early), a singular parameter/argument, it's all you need!

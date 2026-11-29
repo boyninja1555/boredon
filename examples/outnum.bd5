@@ -1,0 +1,5 @@
+OutNum (
+	stdout <- OutNum + '0'
+)
+
+OutNum <- 7
