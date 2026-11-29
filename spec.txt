@@ -1,0 +1,113 @@
+Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST is a language nothing like the ones you'd achieve a half-decent career with.
+...Right?
+
+[NOTE] => Language inspired by how I comment my Assembly. Beware of concepts that do not make a single grass blade of sense.
+
+==> [TERMINOLOGY]
+
+	PORT         |   Either an input or output for a singular byte of data. Inputs receive data from outputs and outputs send data to inputs. Each contains the last-received/sent byte by default. Data only disappears explicitely so each port will hold on to its data until a new byte comes in. A port can only be referenced by name. If the port name is syntactically valid, it exists as a port.
+	LEFT-PIPE    |   This symbol forwards data sent from the righthand output port to the lefthand input port.
+	RIGHT-PIPE   |   This symbol forwards data sent from the lefthand input port to the righthand output port.
+
+==> [BASICS]
+
+	See that number?
+
+
+	69
+
+
+	Port 'shart' needs it!
+	Based off the terminology above, you can use a left-pipe like below:
+
+
+	shart <- 69
+
+
+	And there you go! Port 'shart' now contains 69, which conveniently fits inside a single byte.
+	Now what does 'shart' do with this number, you may ask? Nothing! Until it's used as the input of a pipe, 69 is just sitting there.
+	Let's use it! Port `stdout` catches each new byte as it's piped in and immediately puts it into stdout as its raw form.
+
+
+	stdout <- shart
+
+
+	If you've been following the steps above literally (for some reason), you'll likely see a capital 'E' in your console.
+	That's because there is no types! Data is treated as raw bytes o'er here, so if you want to see '69' in your console then you may need to pipe a string instead:
+
+
+	stdout <- "69"
+
+
+	Success!
+	But wait... that string is two bytes. Ports can only hold one byte at a time!
+	Each byte of your pipe is sent individually. Port 'stdout' is being "invoked" so the language can easily catch one byte before the next pipe happens! More on creating your own invocation handlers later.
+	First '6' is sent to port 'stdout', processed by printing, then '9', processed, etc.
+
+	[NOTE] => Strings have a 0 (null terminator) appended automatically to mark the end of a string. The statement above is a lie! It's 3 bytes, not 2.
+
+==> [INVOCATION_HANDLERS]
+
+	Don't let 'stdout' have all the fun! You want to catch each piped-in byte of a port, and you're willing to read a plaintext document for that.
+	To put it simply? It's a memorization thing. But not that much to memorize!
+
+
+	shart (
+
+	)
+
+
+	There we go!
+	In lazy terms, you start by typing the name of the port you're spying on. Then a pair of paranthesis to begin your journy into invocation handlers!
+
+	As an example, we can automatically pipe the input of 'shart' into 'stdout'. Fun!
+
+
+	shart (
+		stdout <- shart
+	)
+
+
+	Also don't forget we can also use the right-pipe syntax! It's functionally the same. Just backwards... a lot like using AT&T Assembly syntax -_-
+
+
+	shart (
+		shart -> stdout
+	)
+
+
+	We can also handle the 'stdout' port itself! Each port supports as many invocation handlers as you make, just don't go TOO crazy.
+
+
+	stdout (
+		stderr <- stdout
+	)
+
+	stdout (
+		shartplus <- stdout
+	)
+
+	shartplus (
+		shart <- shartplus
+	)
+
+	shartplus (
+		shartplus-happened <- 1
+	)
+
+==> [ARITHMETIC]
+
+	The righthand of a left-pipe (or the lefthand of a right-pipe) is indeed an expression! You can add the values of two ports, subtract, multiply, the usual.
+	While only 8-bit (due to each port holding a single byte at a time), I'm sure some unemployees will figure out the carry logic and get us some 16-bit. Or... 32-bit? 64-bit? Crazy stuff!
+
+
+	num <- 2
+	acc <- num * 2
+	stdout <- acc + '0'  # This trick gives us an ASCII digit! Also works in C and Assembly.
+
+
+	width <- 80
+	height <- 25
+	x <- 4
+	y <- 5
+	index <- y * width + x
