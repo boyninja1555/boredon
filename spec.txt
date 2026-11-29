@@ -5,9 +5,9 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 
 ==> [TERMINOLOGY]
 
-	PORT . Either an input or output for a singular byte of data. Inputs receive data from outputs and outputs send data to inputs. Each contains the last-received/sent byte by default. Data only disappears explicitely so each port will hold on to its data until a new byte comes in. A port can only be referenced by name. If the port name is syntactically valid, it exists as a port.
+	PORT       . Either an input or output for a singular byte of data. Inputs receive data from outputs and outputs send data to inputs. Each contains the last-received/sent byte by default. Data only disappears explicitely so each port will hold on to its data until a new byte comes in. A port can only be referenced by name. If the port name is syntactically valid, it exists as a port.
 
-	LEFT-PIPE . This symbol forwards data sent from the righthand output port to the lefthand input port.
+	LEFT-PIPE  . This symbol forwards data sent from the righthand output port to the lefthand input port.
 
 	RIGHT-PIPE . This symbol forwards data sent from the lefthand input port to the righthand output port.
 
@@ -96,6 +96,16 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 	shartplus (
 		shartplus-happened <- 1
 	)
+
+==> [DEFAULT_PORTS]
+
+	stdout . OUTPUT . forwards each piped byte to the operating system's stdout (usually a console/terminal)
+
+	stderr . OUTPUT . forwards each piped byte to the operating system's stderr (usually a console/terminal, sometimes specifically for errors)
+
+	stdin  . INPUT  . blocks further program execution until a character is typed into stdin (usually a console/terminal)
+
+	exit   . OUTPUT . exits the program after a status code is piped in (aka an exit code)
 
 ==> [ARITHMETIC]
 

@@ -7,8 +7,13 @@ option <- stdin - '0'
 
 if option = 1 (
 	stdout <- "Thanks!\n"
+	exit <- 0
 )
 
 if option = 2 (
 	stdout <- "EWWWW!!\n"
+	exit <- 0
 )
+
+stderr <- "Invalid option!\n"
+exit <- 1
