@@ -5,9 +5,11 @@ Hey chat! Unix pipes are fun, and the thing beginners to programming need MOST i
 
 ==> [TERMINOLOGY]
 
-	PORT         |   Either an input or output for a singular byte of data. Inputs receive data from outputs and outputs send data to inputs. Each contains the last-received/sent byte by default. Data only disappears explicitely so each port will hold on to its data until a new byte comes in. A port can only be referenced by name. If the port name is syntactically valid, it exists as a port.
-	LEFT-PIPE    |   This symbol forwards data sent from the righthand output port to the lefthand input port.
-	RIGHT-PIPE   |   This symbol forwards data sent from the lefthand input port to the righthand output port.
+	PORT . Either an input or output for a singular byte of data. Inputs receive data from outputs and outputs send data to inputs. Each contains the last-received/sent byte by default. Data only disappears explicitely so each port will hold on to its data until a new byte comes in. A port can only be referenced by name. If the port name is syntactically valid, it exists as a port.
+
+	LEFT-PIPE . This symbol forwards data sent from the righthand output port to the lefthand input port.
+
+	RIGHT-PIPE . This symbol forwards data sent from the lefthand input port to the righthand output port.
 
 ==> [BASICS]
 
