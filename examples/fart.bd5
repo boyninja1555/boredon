@@ -1,0 +1,14 @@
+stdout <- "Do you wish to fart?\n"
+stdout <- "\t1. No\n"
+stdout <- "\t2. Yes\n"
+stdout <- "> "
+
+option <- stdin - '0'
+
+if option = 1 (
+	stdout <- "Thanks!\n"
+)
+
+if option = 2 (
+	stdout <- "EWWWW!!\n"
+)
